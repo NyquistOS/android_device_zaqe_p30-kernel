@@ -10,7 +10,6 @@ ready.
 | `dtb/mt6765.dtb`   | SoC device tree                                         |
 | `dtbo.img`         | Board overlay (ZAQE P30)                                |
 | `kernel.config`    | Kernel configuration                                    |
-| `kernel-headers/`  | UAPI headers (`make headers_install`)                   |
 | `modules/`         | Modules, split by partition, each with its `modules.load` |
 
 ## Source
@@ -27,3 +26,8 @@ All three are on branch `nyquist-24.0`.
 
 Modules under a proprietary license (fpsgo, eas_ext, isee) are not shipped.
 Nothing in `modules.load` depends on them.
+
+No UAPI headers are shipped. Userspace builds against bionic's kernel
+headers, which come from a newer kernel and cover everything the P30's
+HALs use. The 6.6 headers would clash with bionic (`sigaction`,
+`sched_param`).
